@@ -8,6 +8,7 @@ import {
   riskyFilePatterns,
   secretLikePattern,
 } from "./rules.js";
+import { pathToFileURL } from "node:url";
 
 const targetPath = process.argv[2] || ".";
 
@@ -204,16 +205,22 @@ function printReport(report) {
   }
 }
 
-try {
-  const report = run(targetPath);
-  printReport(report);
+function main() {
+  try {
+    const report = run(targetPath);
+    printReport(report);
 
-  if (report.warnings.length > 0) {
-    process.exitCode = 1;
+    if (report.warnings.length > 0) {
+      process.exitCode = 1;
+    }
+  } catch (error) {
+    console.error(`[ERROR] ${error.message}`);
+    process.exitCode = 2;
   }
-} catch (error) {
-  console.error(`[ERROR] ${error.message}`);
-  process.exitCode = 2;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main();
 }
 
 export { run };
