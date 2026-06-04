@@ -1,0 +1,23 @@
+{
+  "name": "repo-safety-checker",
+  "version": "0.1.0",
+  "description": "A tiny CLI that helps beginners check repositories for accidental secrets before publishing them on GitHub.",
+  "type": "module",
+  "bin": {
+    "repo-safety-checker": "./src/index.js"
+  },
+  "scripts": {
+    "test": "node test/run-tests.js",
+    "scan": "node src/index.js ."
+  },
+  "keywords": [
+    "github",
+    "security",
+    "secrets",
+    "oss",
+    "cli",
+    "prepublish"
+  ],
+  "author": "",
+  "license": "MIT"
+}

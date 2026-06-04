@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.sqlite
+*.db
+coverage/
+dist/
